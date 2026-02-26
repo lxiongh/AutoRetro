@@ -38,7 +38,7 @@ class AutomationController:
         self._stop_event = threading.Event()
     
     def _to_screen_coords(self, x: int, y: int) -> tuple[int, int]:
-        """将相对坐标转换为屏幕坐标"""
+        """将图像坐标转换为屏幕坐标 (scale=捕获缩放比, 图像缩小了scale倍)"""
         screen_x = int(x / self.scale) + self.offset[0]
         screen_y = int(y / self.scale) + self.offset[1]
         return (screen_x, screen_y)

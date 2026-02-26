@@ -15,7 +15,8 @@ class GameAutomation:
         
         self.screen = ScreenCapture(scale=self._capture_scale)
         self.detector = GameDetector(config.get("templates_dir", "templates"))
-        self.controller = AutomationController(scale=1/self._capture_scale)
+        # scale: 图像坐标到屏幕坐标的转换，捕获缩小了 capture_scale 倍
+        self.controller = AutomationController(scale=self._capture_scale)
         
         self._running = False
         self._strategy = None
@@ -24,7 +25,7 @@ class GameAutomation:
     def set_game_region(self, x: int, y: int, width: int, height: int):
         """设置游戏窗口区域"""
         self._game_config["region"] = {"x": x, "y": y, "width": width, "height": height}
-        self.controller.set_region((x, y), 1.0 / self._capture_scale)
+        self.controller.set_region((x, y), self._capture_scale)
     
     def capture(self) -> tuple[Any, str]:
         """捕获当前屏幕"""
